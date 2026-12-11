@@ -6,6 +6,10 @@ TTWorm is a responsive, static Wormate-inspired interface. The arena currently r
 
 Open `index.html` in a browser, or serve this directory with any static HTTP server. No build step or runtime dependencies are required.
 
+## GitHub Pages
+
+The site is a static website and deploys from the repository root without a build step. The GitHub Actions workflow in `.github/workflows/pages.yml` publishes it to GitHub Pages whenever changes are pushed to `main`, or when the workflow is run manually. In the repository settings, make sure **Pages → Build and deployment → Source** is set to **GitHub Actions**. After a successful deployment, GitHub Pages will show the site URL in the workflow run and Pages settings.
+
 ## Replit Static Deployment
 
 The `.replit` file targets Replit's static deployment and publishes this directory. In Replit, import this repository and create a **Static** deployment with the root directory as the public directory. A permanent public URL is issued by Replit after deployment from an account with deployment access; this repository cannot provision that account or publish on the user's behalf.
