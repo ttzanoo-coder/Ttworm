@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#090711">
+    <meta name="description" content="TTWorm — a custom Wormate-inspired game interface and Tim Map userscript hub.">
+    <title>TTWorm — Enter the arena</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23120f1d'/%3E%3Cpath d='M8 21c7 0 3-10 10-10 3 0 5 2 5 5' fill='none' stroke='%23b985ff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="TTWorm home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>TT<span class="brand-accent">WORM</span></span>
+          <span class="brand-tag">ARENA</span>
+        </a>
+        <div class="topbar-center">
+          <span class="connection-dot"></span>
+          <span>LOCAL PREVIEW</span>
+          <span class="topbar-divider"></span>
+          <span class="topbar-subtle">MULTIPLAYER NOT CONNECTED</span>
+        </div>
+        <nav class="top-actions" aria-label="Game controls">
+          <button class="icon-button" id="sound-toggle" aria-label="Toggle sound" title="Sound">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M17 9a5 5 0 0 1 0 6M19.5 6.5a9 9 0 0 1 0 11"/></svg>
+          </button>
+          <button class="icon-button" id="fullscreen-button" aria-label="Toggle fullscreen" title="Fullscreen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4M16 4h4v4M20 16v4h-4M4 16v4h4"/></svg>
+          </button>
+          <button class="icon-button settings-trigger" data-open-settings aria-label="Open settings" title="Settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 1 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 1 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 1 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></svg>
+          </button>
+          <button class="avatar-button" data-open-settings aria-label="Open player settings">T</button>
+        </nav>
+      </header>
+
+      <section class="arena-layout" aria-label="TTWorm game interface">
+        <aside class="side-column left-column">
+          <section class="panel leaderboard">
+            <div class="panel-heading">
+              <div><span class="eyebrow">THIS SESSION</span><h2>Leaderboard</h2></div>
+              <span class="live-pill"><i></i> DEMO</span>
+            </div>
+            <div class="leader-list" id="leaderboard">
+              <div class="leader-row"><span class="rank">01</span><span class="leader-avatar avatar-purple">✦</span><span class="leader-name">PixelQueen</span><strong>12,840</strong></div>
+              <div class="leader-row"><span class="rank">02</span><span class="leader-avatar avatar-blue">◈</span><span class="leader-name">NeonDash</span><strong>9,620</strong></div>
+              <div class="leader-row"><span class="rank">03</span><span class="leader-avatar avatar-orange">✺</span><span class="leader-name">MangoByte</span><strong>8,190</strong></div>
+              <div class="leader-row"><span class="rank">04</span><span class="leader-avatar avatar-green">✳</span><span class="leader-name">lil_cobra</span><strong>6,475</strong></div>
+              <div class="leader-row"><span class="rank">05</span><span class="leader-avatar avatar-pink">✦</span><span class="leader-name">StarMunch</span><strong>5,940</strong></div>
+              <div class="leader-row"><span class="rank">06</span><span class="leader-avatar avatar-yellow">✺</span><span class="leader-name">TTWorm</span><strong>4,280</strong></div>
+            </div>
+            <div class="panel-foot"><span>Illustrative scores</span><span>↗ <b>View all</b></span></div>
+          </section>
+
+          <section class="panel player-card">
+            <div class="player-card-top">
+              <div class="player-avatar">T<span></span></div>
+              <div><span class="eyebrow">YOUR PROFILE</span><h3 id="player-name-display">TTWorm</h3></div>
+              <button class="tiny-edit" data-open-settings aria-label="Edit profile">✎</button>
+            </div>
+            <div class="player-stats">
+              <div><span>BEST SCORE</span><strong>4,280</strong></div>
+              <div><span>GAMES PLAYED</span><strong>18</strong></div>
+            </div>
+            <div class="xp-label"><span>Season level <b>12</b></span><span>68%</span></div>
+            <div class="xp-track"><span></span></div>
+          </section>
+
+          <button class="panel tim-map-card" id="tim-map-button">
+            <span class="map-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15m6-12v15"/></svg></span>
+            <span class="tim-map-copy"><span class="eyebrow">COMMUNITY TOOL</span><strong>Tim Map</strong><small>Userscript · Installation guide</small></span>
+            <span class="card-arrow">↗</span>
+          </button>
+        </aside>
+
+        <section class="game-stage" id="game-stage">
+          <div class="stage-grid" aria-hidden="true"></div>
+          <canvas id="arena-canvas" aria-label="Animated Wormate-inspired arena preview"></canvas>
+          <div class="stage-vignette" aria-hidden="true"></div>
+          <div class="stage-topline">
+            <div class="arena-label"><span class="arena-pulse"></span><span>NEON GARDEN</span><span class="map-separator">/</span><span class="stage-muted">ARENA 04</span></div>
+            <button class="map-select" id="background-button"><span class="sun-icon">☼</span> <span id="background-name">Twilight</span><span class="chevron">⌄</span></button>
+          </div>
+          <div class="stage-stats">
+            <div class="stat-chip"><span class="stat-icon">◎</span><div><span class="eyebrow">SCORE</span><strong>4,280</strong></div></div>
+            <div class="stat-chip"><span class="stat-icon people-icon">♙</span><div><span class="eyebrow">ONLINE</span><strong><i class="online-dot"></i> 2,481</strong></div></div>
+            <div class="stat-chip compact-chip"><span class="stat-icon">◷</span><div><span class="eyebrow">SESSION</span><strong>08:42</strong></div></div>
+          </div>
+          <div class="stage-center">
+            <div class="stage-orbit orbit-one"></div><div class="stage-orbit orbit-two"></div>
+            <div class="worm-nameplate"><span class="nameplate-star">✦</span> TTWorm <span class="nameplate-level">LVL 12</span></div>
+            <div class="stage-hint"><span class="hint-key">MOVE</span> Preview animation · no live game service</div>
+          </div>
+          <div class="stage-bottom">
+            <div class="mission-chip"><span class="mission-icon">✧</span><span><b>Daily mission</b><small>Collect 50 treats <em> · 32/50</em></small></span><span class="mission-progress"><i></i></span></div>
+            <div class="zoom-controls"><button id="zoom-out" aria-label="Zoom out">−</button><span id="zoom-level">100%</span><button id="zoom-in" aria-label="Zoom in">+</button></div>
+          </div>
+          <div class="touch-tip">Drag to look around <span>·</span> Pinch to zoom</div>
+        </section>
+
+        <aside class="side-column right-column">
+          <section class="panel quick-panel">
+            <div class="panel-heading"><div><span class="eyebrow">READY WHEN YOU ARE</span><h2>Jump in</h2></div><span class="sparkle">✦</span></div>
+            <label class="input-label" for="player-name">YOUR WORM NAME</label>
+            <div class="name-input-wrap"><span class="name-input-icon">✦</span><input id="player-name" maxlength="18" value="TTWorm" autocomplete="nickname" aria-label="Your worm name"></div>
+            <button class="primary-button" id="play-button"><span class="play-icon">▶</span><span id="play-button-label">Enter the arena</span><span class="button-arrow">→</span></button>
+            <p class="play-note"><span class="lock-icon">⌑</span> Preview only — live multiplayer isn't connected</p>
+            <div class="quick-separator"></div>
+            <div class="quick-actions">
+              <button class="quick-action" data-open-settings><span class="quick-action-icon palette-icon">◉</span><span>Customize<small>Skin & appearance</small></span><b>›</b></button>
+              <button class="quick-action" data-open-settings data-tab="Shortcuts"><span class="quick-action-icon keyboard-icon">⌘</span><span>Keyboard guide<small>Learn the controls</small></span><b>›</b></button>
+            </div>
+          </section>
+
+          <section class="panel highlights-panel">
+            <div class="panel-heading"><div><span class="eyebrow">YOUR ARENA</span><h2>Highlights</h2></div><span class="highlights-icon">⌁</span></div>
+            <div class="highlight-row"><span class="highlight-symbol purple-symbol">♛</span><span><b>Personal best</b><small>All-time high score</small></span><strong>4,280</strong></div>
+            <div class="highlight-row"><span class="highlight-symbol gold-symbol">✦</span><span><b>Longest run</b><small>Time in the arena</small></span><strong>12m 46s</strong></div>
+            <div class="highlights-footer"><span class="streak-dot"></span> You're on a <b>3 day streak</b></div>
+          </section>
+          <div class="legal-note">TTWorm is an independent fan interface.<br>Not affiliated with Wormate.io.</div>
+        </aside>
+      </section>
+      <footer class="bottom-bar">
+        <span>© 2026 TTWORM <i></i> FAN-MADE INTERFACE</span>
+        <div><button id="tim-map-footer">TIM MAP USERSCRIPT</button><button data-open-settings>SETTINGS</button><span class="bottom-status"><i></i> STATIC PREVIEW</span></div>
+      </footer>
+    </main>
+
+    <div class="modal-backdrop" id="settings-backdrop" hidden>
+      <section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <aside class="settings-sidebar">
+          <div class="settings-brand"><span class="settings-brand-mark">✦</span><span><b>Game settings</b><small>Make it yours</small></span></div>
+          <nav class="settings-tabs" aria-label="Settings sections">
+            <button class="settings-tab active" data-tab="General"><span>◉</span>General</button>
+            <button class="settings-tab" data-tab="Audio"><span>♫</span>Audio</button>
+            <button class="settings-tab" data-tab="Visual"><span>◈</span>Visual</button>
+            <button class="settings-tab" data-tab="Controls"><span>⌖</span>Controls</button>
+            <button class="settings-tab" data-tab="Shortcuts"><span>⌘</span>Shortcuts</button>
+            <button class="settings-tab" data-tab="Performance"><span>◌</span>Performance</button>
+          </nav>
+          <div class="settings-sidebar-foot"><span class="sidebar-dot"></span> Preferences save on this device</div>
+        </aside>
+        <div class="settings-content">
+          <div class="settings-header"><div><span class="eyebrow">PREFERENCES</span><h2 id="settings-title">General</h2></div><button class="close-button" id="close-settings" aria-label="Close settings">×</button></div>
+          <div class="settings-scroll" id="settings-panel"></div>
+          <div class="settings-footer"><span id="settings-save-state">Changes are saved automatically</span><button class="done-button" id="done-settings">Done <span>✓</span></button></div>
+        </div>
+      </section>
+    </div>
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
